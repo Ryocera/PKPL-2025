@@ -18,9 +18,14 @@ class LoginController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
+            // **PERBAIKAN KRUSIAL DI SINI**
             if (Auth::user()->role === 'admin') {
-                return redirect('/products');
+                // Mengarahkan admin ke rute yang benar: /admin/dashboard
+                // Pastikan Anda telah menamai rute admin dashboard sebagai 'admin.dashboard' di web.php
+                return redirect()->route('admin.dashboard'); 
             }
+            
+            // Redirect user biasa ke beranda utama
             return redirect('/');
         }
 
